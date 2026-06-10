@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlavorHub - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: #fafaf8;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #1a1a2e;
+            color: white;
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: #e67e22;
+            margin-bottom: 2rem;
+            font-size: 1.6rem;
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #ccc;
+            text-decoration: none;
+            border-radius: 12px;
+            margin: 8px 0;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .sidebar nav a:hover, .sidebar nav a.active {
+            background: #e67e22;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 1.5rem;
+            background: #fafaf8;
+        }
+
+        /* Header */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .cart-badge {
+            background: #e67e22;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        /* Home Page Specific Styles */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('food-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 28px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #e67e22;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .popular-items {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .popular-items h2 {
+            margin-bottom: 1.5rem;
+            color: #1a1a2e;
+            border-left: 5px solid #e67e22;
+            padding-left: 1rem;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .pop-item {
+            background: #fef5ed;
+            border-radius: 20px;
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        .pop-item span {
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .welcome-message {
+            background: #fff6e8;
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cta-button:hover {
+            background: #d35400;
+        }
+
+        .add-btn {
+            background: #e67e22;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            opacity: 0;
+            transition: 0.2s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 1rem 0.5rem;
+            }
+            .sidebar h2, .sidebar span {
+                display: none;
+            }
+            .main-content {
+                margin-left: 70px;
+            }
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>🍽️ FlavorHub</h2>
+            <nav>
+                <a href="#" data-page="home" class="active">🏠 Home</a>
+                <a href="#" data-page="menu">🍔 Menu</a>
+                <a href="#" data-page="cart">🛒 Cart</a>
+                <a href="#" data-page="orders">📋 Orders</a>
+                <a href="#" id="logoutBtn">🚪 Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header">
+                <h2 id="pageTitle">🏠 Home</h2>
+                <div class="cart-badge">
+                    🛒 <span id="cartCount">0</span> items
+                </div>
+            </div>
+            <div id="pageContent"></div>
+        </main>
+    </div>
+    <div id="toastMsg" class="toast"></div>
+
+    <script src="common.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>
